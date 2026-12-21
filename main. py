@@ -1,0 +1,13 @@
+import os
+import requests
+
+TOKEN = os.getenv("BOT_TOKEN")
+URL = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+
+def send_message(chat_id, message):
+    requests.post(URL, data={
+        "chat_id": chat_id,
+        "text": message
+    })
+
+print("Crypto Spot Signal Bot Started")
